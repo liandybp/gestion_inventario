@@ -184,6 +184,12 @@ caducidad FEFO) → P1 → P2 → P3.
         editado en una fila del carrito de *Documentos* no se emite si no se pulsa "Actualizar" (el documento sale
         con el precio 0 original); (2) al editar un documento emitido no se pueden añadir productos del catálogo
         (solo una línea de texto libre por guardado). Detalle en Obsidian `05-Proyectos/gestion-inventario`.
+      - Pendiente (bug del copiloto en prod, 2026-11-21): "utilidades de Liandy de enero a octubre por meses"
+        devuelve la ganancia bruta del negocio **por ubicación**, sin meses, con título y reply engañosos. No hay tool
+        para la parte de un socio mes a mes en un rango (`monthly_overview` solo "últimos N meses";
+        `dividends_report` agrega el período y no expone `share_each`). Además, floats sin redondear en
+        `_profit_rows` y otras tools. Plan (vía SDD-Agent): tool `partner_profit_monthly(partner?, start, end)`,
+        regla de prompt, redondeo, eval + e2e. Detalle en Obsidian `05-Proyectos/gestion-inventario`.
       - Fuera de alcance: Marca/Matrícula, plazo de ejecución, lema, número `LOT.`, icono de dirección, opciones de
         moneda nuevas en el selector del carrito.
 

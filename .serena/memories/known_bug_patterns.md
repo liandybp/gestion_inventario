@@ -98,3 +98,9 @@ OpenCode-authored PAE work, especially anything claiming a slice is "verde"/done
   is lost if the user issues without pressing "Actualizar".
 - A field read from the legacy `.conf` by `load_business_config` is dead unless `_backfill_business_config` copies it
   to the DB (`.conf` is only read by that one-time backfill).
+- **Copilot answers a different question when no tool covers it (open, 2026-11-21).** Asked "utilidades de <socio>
+  enero-octubre por meses", the planner picked `profit_by_location` (business gross profit per location, no months)
+  and titled/replied as if it were the partner's monthly profit. Root cause: no tool returns a partner's share per
+  month over a start/end range (`monthly_overview` = last N months only, gross; `dividends_report` aggregates the
+  period and hides `share_each`). When adding tools, check the prompt routes the phrasing AND that a "no tool → say
+  so" fallback exists. Also: tools return raw floats (`_profit_rows`) → round before returning.
