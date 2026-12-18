@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3 (2026-12-18 — Inventario sin tope de 200 productos)
+
+- fix(inventory): show all products in the inventory tab (no 200 cap)
+
 Este archivo se genera a partir del historial de Git (`git log`).
 
 ## 0.5.2 (2026-11-18 — PDF de facturas y presupuestos con el diseño de la plantilla "OFERTA")

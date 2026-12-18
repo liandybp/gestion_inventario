@@ -660,7 +660,7 @@ def tab_inventory(request: Request, db: Session = Depends(session_dep)) -> HTMLR
     product_options = []
     try:
         from app.services.product_service import ProductService
-        product_options = ProductService(db, business_id=bid).search(query="", limit=200)
+        product_options = ProductService(db, business_id=bid).search(query="", limit=None)
     except Exception:
         _log.error("product_options fallback en tab_inventory")
         product_options = []

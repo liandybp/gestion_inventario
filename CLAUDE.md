@@ -160,6 +160,13 @@ caducidad FEFO) → P1 → P2 → P3.
 
 ## Estado actual
 
+- [x] **0.5.3 — Inventario sin tope de 200 productos (2026-12-18)** — rama `feature/inventario-sin-limite`, en `develop`,
+      sin desplegar. `/ui/stock-table` ya no pasa `limit=200` a `InventoryService.stock_list` (los filtros de categoría y
+      stock se aplicaban después del recorte y ocultaban productos); el `datalist` de devolución a proveedor de
+      `/ui/tabs/inventory` usa `search(limit=None)` (`limit` ahora `Optional[int]` en `ProductRepository`/`ProductService`).
+      Test: `tests/unit/test_stock_table_no_limit.py` (250 productos). Sin e2e nuevo (arreglo de comportamiento).
+      Quedan con tope 200 `product_options` de otras pestañas (ventas, compras, documentos, ganancias) y el selector
+      de clientes: revisar si el catálogo crece.
 - [x] **0.5.2 — PDF de facturas y presupuestos con el diseño de la plantilla "OFERTA" (2026-11-18, sesión 26) — EN
       PRODUCCIÓN desde el 2026-11-19 00:29** (`main` `c4634a7`, tag `v0.5.2`; volcado previo en `laptop-server`:
       `~/backups/pre-release-0.5.2-20261118-2324.sql.gz`). Revisión 5b: `/code-review` 7 hallazgos + auditoría 4.45 🟢

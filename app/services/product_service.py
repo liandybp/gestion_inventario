@@ -3,6 +3,7 @@ from __future__ import annotations
 import math
 import re
 from collections.abc import Callable
+from typing import Optional
 
 from fastapi import HTTPException
 from sqlalchemy import select
@@ -333,7 +334,7 @@ class ProductService:
     def list(self) -> list[Product]:
         return self._products.list()
 
-    def search(self, query: str, limit: int = 20) -> list[Product]:
+    def search(self, query: str, limit: Optional[int] = 20) -> list[Product]:
         return self._products.search(query=query, limit=limit)
 
     def recent(self, limit: int = 20) -> list[Product]:

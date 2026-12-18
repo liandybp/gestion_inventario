@@ -46,7 +46,7 @@ class ProductRepository:
         rows = self._db.execute(stmt).all()
         return [str(sku or "") for (sku,) in rows]
 
-    def search(self, query: str, limit: int = 20) -> list[Product]:
+    def search(self, query: str, limit: Optional[int] = 20) -> list[Product]:
         q = query.strip()
         if not q:
             return self.list()[:limit]
@@ -65,7 +65,7 @@ class ProductRepository:
         for product_id, sku, name in self._db.execute(stmt):
             if normalized_query in _normalize_text(sku or "").lower() or normalized_query in _normalize_text(name or "").lower():
                 match_ids.append(product_id)
-                if len(match_ids) >= limit:
+                if limit is not None and len(match_ids) >= limit:
                     break
         if not match_ids:
             return []
