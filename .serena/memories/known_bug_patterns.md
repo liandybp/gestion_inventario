@@ -104,3 +104,10 @@ OpenCode-authored PAE work, especially anything claiming a slice is "verde"/done
   month over a start/end range (`monthly_overview` = last N months only, gross; `dividends_report` aggregates the
   period and hides `share_each`). When adding tools, check the prompt routes the phrasing AND that a "no tool → say
   so" fallback exists. Also: tools return raw floats (`_profit_rows`) → round before returning.
+
+## Filtros después de un `limit` (inventario, 2026-12-18)
+`/ui/stock-table` llamaba `stock_list(limit=200)` y filtraba categoría/stock en Python sobre el resultado ya recortado:
+con >200 productos los filtros ocultaban filas que existían. Regla: aplicar filtros antes del recorte (en la consulta)
+o no recortar. `ProductService.search(limit=None)` ya admite sin tope. Quedan topes de 200 en `product_options` de
+otras pestañas.
+
