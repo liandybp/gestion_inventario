@@ -4,7 +4,7 @@
 
 App web FastAPI + HTMX para gestión de inventario multi-negocio con soporte multi-ubicación (CENTRAL + POS), control FIFO de lotes, documentos de venta (facturas/presupuestos), clientes, compras, gastos, transferencias y reportes.
 
-- **Versión actual:** `0.5.4` (ver `VERSION`, tag `v0.5.4`), release del 2026-12-23 — 0.5.3 en producción desde el 2026-12-18 (0.5.2 desde el 2026-11-19) (0.5.0 desde el 2026-11-02) (`main`,
+- **Versión actual:** `0.5.4` (ver `VERSION`, tag `v0.5.4`) — **en producción desde el 2026-12-23** (0.5.3 desde el 2026-12-18) (0.5.2 desde el 2026-11-19) (0.5.0 desde el 2026-11-02) (`main`,
   `bca1835`): frontend modular (fases 0-5: JS en módulos ES, CSS sin inline, CSP `script-src`/`style-src 'self'`,
   plantillas por dominio, routers sin ORM, `UIContext`), tools del copiloto `sales_by_location_monthly` y
   `product_movements`, rangos de fecha del prompt y los quick wins de la auditoría de la release (4.70 🟢,

@@ -111,3 +111,11 @@ con >200 productos los filtros ocultaban filas que existían. Regla: aplicar fil
 o no recortar. `ProductService.search(limit=None)` ya admite sin tope. Quedan topes de 200 en `product_options` de
 otras pestañas.
 
+
+
+## Edit forms: uniqueness check and hidden errors (users, 2026-12-23, fixed in 0.5.4)
+- A uniqueness check on *update* must exclude the record itself; the basic regression test is "save without changes".
+- A modal form targeting `#tab-content` must return errors with `HX-Retarget: #<modal-id>` + `HX-Reswap: outerHTML`;
+  `X-Modal-Keep` alone leaves the error behind the open modal. Still open in `ui_businesses.py` (2 places).
+- Checkboxes: an unchecked box is not submitted, so the default must be `Form(False)`.
+- Tests that log in share the process-wide limiter `ui_auth._login_attempts`: monkeypatch it per test.
