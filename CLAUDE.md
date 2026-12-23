@@ -4,7 +4,7 @@
 
 App web FastAPI + HTMX para gestión de inventario multi-negocio con soporte multi-ubicación (CENTRAL + POS), control FIFO de lotes, documentos de venta (facturas/presupuestos), clientes, compras, gastos, transferencias y reportes.
 
-- **Versión actual:** `0.5.3` (ver `VERSION`, tag `v0.5.3`) — **en producción desde el 2026-12-18** (0.5.2 desde el 2026-11-19) (0.5.0 desde el 2026-11-02) (`main`,
+- **Versión actual:** `0.5.4` (ver `VERSION`, tag `v0.5.4`), release del 2026-12-23 — 0.5.3 en producción desde el 2026-12-18 (0.5.2 desde el 2026-11-19) (0.5.0 desde el 2026-11-02) (`main`,
   `bca1835`): frontend modular (fases 0-5: JS en módulos ES, CSS sin inline, CSP `script-src`/`style-src 'self'`,
   plantillas por dominio, routers sin ORM, `UIContext`), tools del copiloto `sales_by_location_monthly` y
   `product_movements`, rangos de fecha del prompt y los quick wins de la auditoría de la release (4.70 🟢,
@@ -160,6 +160,11 @@ caducidad FEFO) → P1 → P2 → P3.
 
 ## Estado actual
 
+- [x] **0.5.4 — Editar usuario (2026-12-23).** `user_update` respondía 409 siempre que no se cambiara el username
+      (encontraba al propio usuario) y el error quedaba detrás de la ventana. Ahora excluye al propio usuario, el error
+      sustituye la ventana (`HX-Retarget` + `HX-Reswap`) conservando lo enviado, `is_active` desmarcado se respeta (crear y
+      editar) y un admin no puede desactivarse ni quitarse el rol. Tests: `test_ui_user_update.py`, `test_user_edit_e2e.py`.
+      **Pendiente:** `business_edit_form` tiene el mismo problema de errores tapados (`X-Modal-Keep` sin `HX-Retarget`).
 - [x] **0.5.3 — Inventario sin tope de 200 productos (2026-12-18) — EN PRODUCCIÓN el 2026-12-18** (`main` `b5cfa60`,
       tag `v0.5.3`; sin volcado previo: no hay cambio de esquema y el HDD de la laptop está degradado). Rama `feature/inventario-sin-limite`. `/ui/stock-table` ya no pasa `limit=200` a `InventoryService.stock_list` (los filtros de categoría y
       stock se aplicaban después del recorte y ocultaban productos); el `datalist` de devolución a proveedor de
