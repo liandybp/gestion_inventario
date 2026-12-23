@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.4 (2026-12-23 — Editar usuario: guardar sin renombrar y errores visibles)
+
+- fix(users): allow saving a user without renaming and show edit errors in the modal
+
 ## 0.5.3 (2026-12-18 — Inventario sin tope de 200 productos)
 
 - fix(inventory): show all products in the inventory tab (no 200 cap)

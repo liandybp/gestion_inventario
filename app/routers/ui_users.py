@@ -75,6 +75,31 @@ def _users_tab_context(db: Session) -> dict:
     }
 
 
+def _edit_form_error(
+    request: Request, db: Session, user: User, detail: str, status_code: int, submitted: dict
+) -> HTMLResponse:
+    """Formulario de edición con el error y lo que el usuario había enviado.
+
+    Sustituye la ventana abierta: el form apunta a #tab-content, que queda detrás de ella,
+    y sin el retarget el error no se vería.
+    """
+    return templates.TemplateResponse(
+        request=request,
+        name="features/users/user_edit_form.html",
+        context={
+            "user": user,
+            "businesses": UserRepository(db).list_businesses(),
+            "user_business_ids": submitted["business_ids"],
+            "submitted": submitted,
+            "message": "Error al actualizar",
+            "message_detail": detail,
+            "message_class": "error",
+        },
+        status_code=status_code,
+        headers={"X-Modal-Keep": "1", "HX-Retarget": "#user-edit-modal", "HX-Reswap": "outerHTML"},
+    )
+
+
 @router.post("/users/create", response_class=HTMLResponse)
 def user_create(
     request: Request,
@@ -82,7 +107,7 @@ def user_create(
     password: str = Form(...),
     role: str = Form(...),
     business_ids: list[int] = Form([]),
-    is_active: bool = Form(True),
+    is_active: bool = Form(False),  # casilla desmarcada = campo ausente
     db: Session = Depends(session_dep),
 ) -> HTMLResponse:
     ctx = ui_context(request, db)
@@ -214,7 +239,7 @@ def user_update(
     username: str = Form(...),
     role: str = Form(...),
     business_ids: list[int] = Form([]),
-    is_active: bool = Form(True),
+    is_active: bool = Form(False),  # casilla desmarcada = campo ausente
     db: Session = Depends(session_dep),
 ) -> HTMLResponse:
     ctx = ui_context(request, db)
@@ -228,50 +253,29 @@ def user_update(
     if not username:
         raise HTTPException(status_code=422, detail="Username es requerido")
 
-    existing = UserRepository(db).get_by_username(username)
-    if existing is not None:
-        businesses = UserRepository(db).list_businesses()
-        user_business_ids = get_user_business_ids(db, user_id)
-        response = templates.TemplateResponse(
-            request=request,
-            name="features/users/user_edit_form.html",
-            context={
-                "user": user,
-                "businesses": businesses,
-                "user_business_ids": user_business_ids,
-                "message": "Error al actualizar",
-                "message_detail": f"El username '{username}' ya existe",
-                "message_class": "error",
-            },
-            status_code=409,
-        )
-        response.headers["X-Modal-Keep"] = "1"
-        return response
-
     role_norm = (role or "operator").strip().lower()
     if role_norm not in ("admin", "owner", "operator"):
         role_norm = "operator"
 
     bid_list = _coerce_business_ids(business_ids)
+    submitted = {
+        "username": username, "role": role_norm, "business_ids": bid_list, "is_active": bool(is_active),
+    }
+
+    existing = UserRepository(db).get_by_username(username)
+    if existing is not None and existing.id != user.id:
+        return _edit_form_error(request, db, user, f"El username '{username}' ya existe", 409, submitted)
 
     if role_norm in ("owner", "operator") and not bid_list:
-        businesses = UserRepository(db).list_businesses()
-        user_business_ids = get_user_business_ids(db, user_id)
-        response = templates.TemplateResponse(
-            request=request,
-            name="features/users/user_edit_form.html",
-            context={
-                "user": user,
-                "businesses": businesses,
-                "user_business_ids": user_business_ids,
-                "message": "Error al actualizar",
-                "message_detail": "Debes asignar al menos un negocio a usuarios Operador/Dueño",
-                "message_class": "error",
-            },
-            status_code=422,
+        return _edit_form_error(
+            request, db, user, "Debes asignar al menos un negocio a usuarios Operador/Dueño", 422, submitted
         )
-        response.headers["X-Modal-Keep"] = "1"
-        return response
+
+    if current_user is not None and current_user.id == user.id and (not is_active or role_norm != "admin"):
+        return _edit_form_error(
+            request, db, user, "No puedes desactivar tu propio usuario ni quitarte el rol de administrador",
+            400, submitted,
+        )
 
     user.username = username
     user.role = role_norm
